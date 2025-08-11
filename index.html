@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Layout Grid - Corregido</title>
+<style>
+.item {
+    min-height: 150px;
+    padding: 24px;
+}
+body { margin:0; font-family: Arial, sans-serif; }
+  .grid-container{
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr; 
+    grid-template-areas:
+      "A A A"
+      "B B E"
+      "C D E";
+    gap: 12px;
+    padding: 16px;
+    max-width: 900px;
+    margin: 20px auto;
+    box-sizing: border-box;
+  }
+
+  .item{
+    border: 3px solid #222;
+    background: #fafafa;
+    padding: 22px;
+    text-align: center;
+    font-size: 1.6rem;
+    box-sizing: border-box;
+  }
+
+  .A { grid-area: A; }
+  .B { grid-area: B; }
+  .C { grid-area: C; }
+  .D { grid-area: D; }
+  .E { grid-area: E; }
+
+  
+  @media (max-width: 768px)
+  {
+    .B {
+        min-height: 140px;
+        padding: 24px;
+    }
+
+    .grid-container{
+      grid-template-columns: 1fr 1fr; 
+      grid-template-areas:
+        "A A"   
+        "B B"   
+        "C D"   
+        "E E";  
+      padding: 12px;
+      gap: 10px;
+    }
+
+    .item { padding: 14px; font-size: 1.25rem; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="grid-container">
+    <div class="item A">A</div>
+    <div class="item B">B</div>
+    <div class="item C">C</div>
+    <div class="item D">D</div>
+    <div class="item E">E</div>
+  </div>
+
+</body>
+</html>
